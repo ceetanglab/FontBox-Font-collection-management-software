@@ -1,0 +1,67 @@
+FontBox 字盒 1.0 · 第三方组件与资源说明
+
+本文件随 1.0 发布包提供，用于说明软件内置或引用的第三方内容。免责声明不替代必要授权；
+如你计划将本软件连同第三方资源用于商业分发，应自行向相应权利人核实最新条款。
+
+一、第三方开源组件（随程序编译分发）
+
+1. 许可分布（依据 notices/third-party-notices.md，来自 Cargo.lock / package-lock.json 的依赖树）
+   - MIT：697 项
+   - Apache-2.0：191 项
+   - Unicode 许可：56 项
+   - ISC：16 项
+   - BSD-3-Clause：5 项
+   - MPL-2.0：5 项
+   - BSD-2-Clause：1 项
+   - SIL OFL：2 项
+   完整名称、版本、许可原文与可用的源码地址见发布包 Notices/OpenSource.txt。
+   Rust 标准库与编译产物的版权说明见 Notices/Rust.html。
+
+2. MPL-2.0 组件（ Mozilla Public License 2.0，文件级 copyleft ）
+   - cssparser 0.38.0     https://crates.io/crates/cssparser/0.38.0
+   - cssparser-macros 0.7.1 https://crates.io/crates/cssparser-macros/0.7.1
+   - dtoa-short 0.3.5      https://crates.io/crates/dtoa-short/0.3.5
+   - option-ext 0.2.0      https://crates.io/crates/option-ext/0.2.0
+   - selectors 0.41.0      https://crates.io/crates/selectors/0.41.0
+   源码获取：以上组件均为 unmodified（未修改）的上游版本，可按给出的 crates.io 地址获取 Source Code form。
+   MPL-2.0 原文见发布包 Notices/MPL-2.0.txt。
+   Mozilla 官方 FAQ 说明：MPL 2.0 是文件级 copyleft，不要求公开整个应用源码；
+   分发可执行程序时需告知接收方这些 MPL 组件的源码获取位置，且自有许可不得限制接收方对 MPL 组件的权利。
+   FontBox 的专有许可不适用于这些 MPL 组件，发布包已随附许可原文与源码地址，满足上述告知义务。
+   FAQ 参考：https://www.mozilla.org/en-US/MPL/2.0/FAQ/ （Q8、Q11、Q24）
+
+3. 未随包提供源码的组件
+   WebView2 运行时由用户设备提供或通过 Microsoft 官方安装程序获取，不随本包分发；
+   其许可见 Notices/webview-bindings-LICENSE。Microsoft Edge WebView2 Runtime 的许可由 Microsoft 另行提供。
+
+二、字体与预览资源
+
+1. 固定预览子集
+   轻量版内置 29 款字体的固定文字预览子集（重命名的 woff2 文件），制作自对应上游字体。
+   原始字体均为 SIL Open Font License 1.1 授权，子集同样适用 OFL 1.1。
+   原始字体未修改，许可证原文随包附于 Licenses/，清单见 Licenses/字体与授权.txt 与 Licenses/catalog.json。
+   注意：OFL 允许在遵守许可条件的前提下修改和再分发字体，但不得单独出售字体，且保留字体名称需遵守保留名条款。
+
+2. 在线字体检索与获取
+   免费目录来自 Fontsource（OFL 字体）与猫啃网公开目录；在线预览可能请求 Google Fonts 与 Fontsource CDN。
+   软件不抓取或分发付费字体原件；字体文件是否可商用或再分发，以版权方最新授权为准。
+
+3. 付费目录数据
+   - 方正条目：62 个，来源为方正字库公开产品页，仅保存名称与产品页入口，不含字体文件或官方样张。
+   - MyFonts 条目：15,378 个，来源为 MyFonts 官网公开字族产品页，仅保存由页面标识推导的名称与产品页链接，不含字体文件或官方样张。
+   - 这两类目录仅用于在本地检索与跳转，卡片在匹配到用户本机同名字体时使用本机文件试字；未匹配时显示来源信息并链接官网。
+   - 状态：上述条目的授权核查未完成，发布方不主张对目录数据拥有权利，也不保证其完整性和时效性。
+   - 建议：如需商业分发或将该目录另行使用，请先向方正字库与 MyFonts / Monotype 核实其网站条款、数据库权利与抓取政策。
+     发布方不对第三方网站条款变更承担责任。 MyFonts 条款页在整理时返回 404，未能取得可引用的现行条款文本。
+
+三、网站图标与外部入口
+
+- 优设字体导航、猫啃网、Fontfabric、FontSpace 图标来自 https://hao.uisdc.com/
+- Google Fonts 与 Fontshare 图标来自各自官网
+- 造型食堂、设计资源库入口由本软件提供，指向 https://www.ceetang.com/
+图标仅用于标识外部链接，权利归各自所有者；如权利人要求停止使用，请通过软件内「问题反馈」渠道联系。
+
+四、查询与缓存
+
+字体收藏、分组、使用记录、导入路径与下载副本保存在本机，不会上传。
+在线预览仅在用户确认后，按需发送去重、排序后的预览字符；可通过设置关闭在线预览或启用仅离线模式。
