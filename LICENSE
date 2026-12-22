@@ -1,21 +1,24 @@
-MIT License
+软件版权声明
+Copyright © 2026 造型食堂（Ceetang）. All Rights Reserved.
 
-Copyright (c) 2026 ceetanglab
+FontBox 字盒是一款免费提供的本地字体集合管理软件，允许个人及企业免费使用。
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+本软件暂未开放源代码。未经作者书面许可，不得对本软件进行修改、重新打包、付费销售或以其他名义发布。
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+允许在保留完整软件包、版权声明及授权文件的前提下进行非商业性分享。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+本软件使用的第三方开源组件、字体及其他资源，其权利归各自权利人所有，遵循各自的授权协议。
+
+字体版权免责声明
+FontBox 提供字体检索、预览及本地管理功能。字体版权归相应作者或版权方所有。
+
+软件中的字体授权分类仅供参考，实际使用范围以字体版权方最新发布的授权协议为准。
+
+用户在商业使用、嵌入、修改或分享字体文件前，应自行核实相关授权。
+
+隐私声明
+FontBox 无需注册账号，字体收藏、分组、使用记录及个人字体数据保存在本地。
+
+在线目录更新、字体获取及在线预览功能需要访问第三方字体服务。用户允许在线预览后，软件会按需发送去重后的预览字符。
+
+用户可通过设置关闭在线预览，或启用仅离线模式。
