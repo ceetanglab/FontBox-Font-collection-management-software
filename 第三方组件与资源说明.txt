@@ -36,10 +36,24 @@ FontBox 字盒 1.0 · 第三方组件与资源说明
 
 二、字体与预览资源
 
+0. 界面品牌字体
+   左上角 FontBox 标识使用 Russo One（SIL Open Font License 1.1，字体版权归 Jovanny Lemonad / Russo One 作者所有），程序内嵌其拉丁字符子集（woff2，约 7 KB），仅用于界面品牌文字显示，不随发布包以独立字体文件分发。许可原文随发布包附在 Notices/RussoOne-OFL.txt。
+
 1. 在线字体预览与获取
-   轻量版不内置字体文件、预览子集或对应字体许可文件。未下载、未激活且未安装的字体统一通过在线服务获取预览字形，首次显示需要联网；获取失败时只显示字体名称、提示与原站入口，不显示替代样张。已下载或已安装的字体直接在本地预览。
-   免费目录来自 Fontsource（OFL 字体）与猫啃网公开目录；在线预览可能请求 Google Fonts 与 Fontsource CDN。
+   轻量版不内置字体文件、预览子集或对应字体许可文件。未下载、未激活且未安装的字体统一通过在线服务获取预览字形，首次显示需要联网；获取失败时只显示字体名称、提示与下载链接，不显示替代样张。已下载或已安装的字体直接在本地预览。
+   免费目录来自 Fontsource（OFL 字体）、Adobe 官方开源仓库（source-han-sans / source-han-serif，SIL OFL 1.1，目录随软件自带）、ZeoSeven Fonts 公开 OpenData 与中文网字计划（KonghaYao/chinese-free-web-font-storage，MIT）公开索引；在线预览会按当前字符从 Google Fonts、Fontsource CDN、ZeoSeven Fonts（fontsapi.zeoseven.com）以及中文网字计划 CDN（cn-font.claude-code-best.win）请求字形分片，中文网字计划分片需按其要求携带来源页 Referer。预览分片会落盘到本地「预览缓存」目录（退出后保留，打开时按上限与有效期自动清理，可手动清除），不写入字体库，也不作为系统字体安装。
+   Adobe 思源黑体 / 思源宋体由 Adobe 官方 GitHub 仓库（raw.githubusercontent.com/adobe-fonts/*）及其公开镜像获取 OTF 字体文件与 LICENSE.txt（SIL Open Font License 1.1 校验），安装时保留 Adobe 原名「Source Han Sans SC / Source Han Serif SC」；软件界面备注 Noto Sans SC / Noto Serif SC 为同一款字体的另一命名，不将思源映射为 Noto 名称安装。
+   中文网字计划条目除网页预览分片外，也由用户主动点击「临时激活」或「安装到系统」时，从该计划公开 GitHub 仓库（KonghaYao/chinese-free-web-font-storage，branch 分支的 packages/{key}/fonts/）及公开镜像获取原始 TTF / OTF 文件，经字体解析校验后写入本地字体缓存目录；字体名、字重与文件列表分别来自该仓库 index.json 与 GitHub contents API（api.github.com）。软件不内置这些字体文件，也不核验其授权范围，安装前请通过字体原站核对许可。
+   ZeoSeven Fonts 与中文网字计划中字体的授权并非全部为 OFL：是否可商用、嵌入或再分发，以各字体发布方在原站的说明为准；软件内的「授权见分发网站」标签不构成授权承诺。
    软件不抓取或分发付费字体原件；字体文件是否可商用或再分发，以版权方最新授权为准。
+
+2. 公开字体目录与链接来源
+   - Fontsource：通过 api.fontsource.org 与 fonts.googleapis.com 获取 OFL 目录与网页预览分片；缝合像素等不可直接安装的 Fontsource 条目在软件内显示为「下载链接」，优先指向 ZeoSeven Fonts 国内分发页（fonts.zeoseven.com/items/570/），不直接跳转 GitHub。
+   - Adobe 官方开源字库：通过 raw.githubusercontent.com/adobe-fonts/source-han-sans 与 source-han-serif 获取思源黑体 / 思源宋体 OTF、LICENSE.txt，并使用 gh-proxy.com、fastly.jsdelivr.net、cdn.jsdelivr.net、ghproxy.net 等公开镜像重试；详情页的「字体原站」入口指向 fonts.adobe.com 对应字体介绍页，不直接跳转 github.com/adobe-fonts 仓库。字体依 SIL OFL 1.1 分发，版权归 Adobe 及作者所有。
+   - ZeoSeven Fonts：通过 fontsapi.zeoseven.com/opendata 公开接口读取字体名称、字重等目录信息，字体页链接指向 fonts.zeoseven.com。
+   - 中文网字计划：通过 GitHub / jsDelivr 公开索引读取字族名称、字重与 CSS 分片地址；下载或安装时通过 GitHub contents API 读取 packages/{key}/fonts/ 文件列表，并优先经 cdn.jsdelivr.net / fastly.jsdelivr.net、raw.githubusercontent.com 及 gh-proxy.com 获取原始 TTF / OTF；字体页链接指向 chinese-font.netlify.app/#/fonts/{key}。
+   - 猫啃网（www.maoken.com）：仅作为「字体资源网站」外部入口，不抓取其目录页、预览分片或字体文件，相关字体信息以原站为准。
+   - 字体搬运工（font.sucai999.com）仅作为「字体资源网站」外部入口，未抓取其列表或下载包；该站字体以压缩包形式分发，请到原站核对授权后自行下载导入。
 
 2. 付费目录数据
    - 方正条目：62 个，来源为方正字库公开产品页，仅保存名称与产品页入口，不含字体文件或官方样张。
@@ -51,12 +65,14 @@ FontBox 字盒 1.0 · 第三方组件与资源说明
 
 三、网站图标与外部入口
 
-- 优设字体导航、猫啃网、Fontfabric、FontSpace 图标来自 https://hao.uisdc.com/
+- 优设字体导航图标来自 https://hao.uisdc.com/
+- 猫啃网、ZeoSeven Fonts、中文网字计划、字体搬运工、Fontfabric、FontSpace 图标来自各自官网
 - Google Fonts 与 Fontshare 图标来自各自官网
 - 造型食堂、设计资源库入口由本软件提供，指向 https://www.ceetang.com/
 图标仅用于标识外部链接，权利归各自所有者；如权利人要求停止使用，请通过软件内「问题反馈」渠道联系。
 
 四、查询与缓存
 
-字体收藏、分组、使用记录、导入路径与下载副本保存在本机，不会上传。
+字体收藏、分组、导入路径与下载副本保存在本机，不会上传。
 在线预览仅在用户确认后，按需发送去重、排序后的预览字符；可通过设置关闭在线预览或启用仅离线模式。
+本地数据（FontBoxData）、字体缓存与预览缓存默认在程序目录下分别建独立文件夹，可在设置中统一定制、迁移；预览缓存默认上限 200 MB、有效期 14 天，打开 FontBox 时自动清理，也可手动清除。
