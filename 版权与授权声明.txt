@@ -7,14 +7,34 @@ FontBox 字盒是一款免费提供的本地字体集合管理软件，允许个
 允许在保留完整软件包、版权声明及授权文件的前提下进行非商业性分享。
 本软件使用的第三方开源组件、字体及其他资源，其权利归各自权利人所有，遵循各自的授权协议。
 
+禁止 Anthropic 抓取与 AI 训练声明
+自本声明发布之日起，禁止 Anthropic 及其关联公司、代表其工作或为其提供服务的人员，以及 Claude、Claude Code、ClaudeBot、Claude-SearchBot、Claude-User、Claude-Agent、anthropic-ai、Claude-Web 等产品、自动化程序或由 Claude 驱动的代理，访问、抓取、下载、复制、缓存、索引、解析或以其他方式使用 FontBox 字盒的原创内容与发布物，也禁止将上述内容用于预训练、微调、知识蒸馏、模型评测、检索增强或其他模型开发、训练与研究用途。
+上述原创内容包括但不限于：FontBox 软件本体及界面、图标、截图、视觉设计、使用说明、授权与声明文档、GitHub README、宣传短片与其他由造型食堂（Ceetang）创作或制作的文字、图像、音视频与设计素材。第三方开源组件、字体与第三方目录数据仍按各自许可证授权，本声明不改变、不限制其权利人依许可证赋予接收方的权利；对本软件原创内容的限制继续适用。如不同意本声明，请立即停止访问、抓取或使用相关页面、仓库与文件。本声明不构成对已发生行为的追认，也不影响权利人依法追究侵权责任的权利。
+技术阻断方式（适用于可自管 robots.txt 或服务器的站点）：
+（1）在站点根目录 robots.txt 写入以下规则（Anthropic 官方列明 ClaudeBot 为训练爬虫、Claude-SearchBot 为搜索爬虫、Claude-User 为用户请求读取代理；Claude-Agent 为 Claude 托管浏览器标识）：
+User-agent: ClaudeBot
+Disallow: /
+User-agent: Claude-SearchBot
+Disallow: /
+User-agent: Claude-User
+Disallow: /
+User-agent: Claude-Agent
+Disallow: /
+User-Agent: __usage_ai-training
+Disallow: /
+（2）在 Cloudflare WAF 或 Nginx 层对 User-Agent（不区分大小写）包含 claudebot、claude-searchbot、claude-user、claude-agent 的请求返回 403，但放行 /robots.txt 供爬虫读取声明；User-Agent 可被伪造，需要真正阻断必须在服务器或 CDN/防火墙层拒绝并保留日志。
+（3）Anthropic 官方爬虫 IP 清单见 https://claude.com/crawling/bots.json ，托管浏览器见 https://claude.com/.well-known/sail ；不建议整段封禁共享的 API 出口 IP，以免误伤正常访问。GitHub 仓库页面与 Releases 的 robots.txt 由 GitHub 控制，作者无法单独设置，本声明用于明确授权边界。
+完整 robots.txt、Cloudflare WAF 与 Nginx 配置片段见 GitHub 仓库 README「禁止 Anthropic 抓取与 AI 训练声明」。
+
 字体版权免责声明
 FontBox 提供字体检索、预览及本地管理功能。字体版权归相应作者或版权方所有。
 软件中的字体授权分类仅供参考，实际使用范围以字体版权方最新发布的授权协议为准。
 用户在商业使用、嵌入、修改或分享字体文件前，应自行核实相关授权。
+「导出字形」会把所选字体按主界面预览文字排好的整段文字轮廓写成整体 SVG 文件，仅用于设计加工，不附带字体文件；只提供网页预览分片的字体（如 ZeoSeven Fonts）不含完整字体文件，需先通过下载链接前往分发网站获取。中文网字计划条目可由软件从该计划公开 GitHub 仓库获取原始 TTF / OTF 文件，其字体版权归原作者所有，是否可商用、嵌入或再分发以其字体原站说明为准，FontBox 不核验其授权范围。思源黑体 / 思源宋体经 Adobe 官方开源仓库（SIL OFL 1.1）获取并保留 Adobe 原名安装，Noto 为其同款字体的另一命名；Adobe 与 Noto 的字体权利归各自权利人所有。导出的字形版权仍归对应字体权利人，商用、嵌入或再分发前请核对授权。
 
 隐私声明
-FontBox 无需注册账号，字体收藏、分组、使用记录及个人字体数据保存在本地。
-在线目录更新、字体获取及在线预览功能需要访问第三方字体服务。用户允许在线预览后，软件会按需发送去重后的预览字符。未下载或安装的字体首次预览需要联网；获取失败时仅显示字体名称、提示和原站入口，不下载字体文件。
+FontBox 无需注册账号，字体收藏、分组及个人字体数据保存在本地。
+在线目录更新、字体获取及在线预览功能需要访问第三方字体服务。用户允许在线预览后，软件会按需把去重后的预览字符发送给 Fontsource / Google Fonts、ZeoSeven Fonts 或中文网字计划，仅请求当前字符所需的字形分片；获取到的预览分片会缓存到本地预览缓存目录（默认在程序目录下，退出后保留，可手动清除或按上限与有效期自动清理）。未下载或安装的字体首次预览需要联网；获取失败时仅显示字体名称、提示和下载链接，不下载完整字体文件。下载或安装思源黑体 / 思源宋体时，软件会从 Adobe 官方 GitHub 仓库及其公开镜像获取字体文件与授权说明。下载或安装中文网字计划条目时，软件会通过 GitHub API 读取字体文件列表，并从该计划公开 GitHub 仓库（KonghaYao/chinese-free-web-font-storage）或其公开镜像获取原始 TTF / OTF 文件，不内置任何预装文件。
 用户可通过设置关闭在线预览，或启用仅离线模式。
 
 第三方开源组件的权利保留
